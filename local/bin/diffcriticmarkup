@@ -1,0 +1,2 @@
+#!/bin/sh
+exec wdiff --start-delete="{--" --end-delete="--}" --start-insert="{++" --end-insert="++}" "$1" "$2"
