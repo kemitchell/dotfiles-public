@@ -1,2 +1,2 @@
 #!/bin/sh
-exec sed '/^\s*$/d'
+exec gnused '/^\s*$/d'

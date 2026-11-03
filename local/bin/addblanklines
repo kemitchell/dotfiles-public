@@ -1,2 +1,2 @@
 #!/bin/sh
-awk 'ORS="\n\n"' | head -n -1
+awk 'ORS="\n\n"' | gnuhead -n -1
