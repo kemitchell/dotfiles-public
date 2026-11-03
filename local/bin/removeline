@@ -8,4 +8,4 @@ if [ -z "$file" ] || [ -z "$line" ]; then
   exit 1
 fi
 
-exec sed -i "/^$(echo "$line" | escapeforsedsearch)$/d" "$file"
+exec gnused -i "/^$(echo "$line" | escapeforsedsearch)$/d" "$file"
