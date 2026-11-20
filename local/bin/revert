@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+commit="$1"
+if test -z "$commit"; then
+  echo "Usage: <commit>"
+  exit 1
+fi
+
+full_hash=$(git rev-parse "$commit")
+
+git revert --no-edit "$full_hash"
+git commit --amend --no-verify --message "Revert $full_hash"
