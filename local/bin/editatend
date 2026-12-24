@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+file="$1"
+if [ -z "$file" ]; then
+  echo "Usage: <file>"
+  exit 1
+fi
+
+if [ -s "$file" ]; then
+  case "$EDITOR" in
+    *vim) exec $EDITOR -c "normal G" -c "normal o" -c startinsert "$file" ;;
+    emacs) exec $EDITOR "$file" --eval "(goto-char (point-max))" ;;
+    *) exec $EDITOR "$file" ;;
+  esac
+else
+  case "$EDITOR" in
+    *vim) exec $EDITOR -c startinsert "$file" ;;
+    *) exec $EDITOR "$file" ;;
+  esac
+fi

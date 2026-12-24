@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+factor=0.45359237
+
+if [ -n "$1" ]; then
+  bc <<EOS
+scale=2
+$1*$factor
+EOS
+  exit 0
+fi
+
+gnused "s/$/*$factor/g" | bc
