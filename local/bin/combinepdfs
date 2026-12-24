@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+
+usage() {
+  echo "Usage: <output.pdf> <input1.pdf> [...]"
+}
+
+output="$1"
+if test -z "$output"; then
+  usage
+  exit 1
+fi
+shift
+
+if test -f "$output"; then
+  echo "$output already exists!" >/dev/sterr
+  exit 1
+fi
+
+if command -v pdftk >/dev/null; then
+  pdftk "$@" cat output "$output"
+elif command -v gs >/dev/null; then
+  gs -dNOPAUSE -sDEVICE=pdfwrite -sOUTPUTFILE="$output" -dBATCH "$@"
+else
+  echo 'Could not find `pdftk` or `gs`.' >/dev/stderr
+  exit 1
+fi
