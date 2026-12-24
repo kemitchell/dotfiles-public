@@ -1,0 +1,3 @@
+#!/bin/sh
+# Caveat: `date` on MacOS does not have `--iso-8601`, only `-I`
+exec gnudate -I

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec gnudate --date "yesterday" --iso-8601

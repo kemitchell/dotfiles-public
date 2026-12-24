@@ -1,0 +1,2 @@
+#!/bin/sh
+gnudate --iso-8601=seconds --utc | gnused 's/+00:00/Z/' | tr -d ':'

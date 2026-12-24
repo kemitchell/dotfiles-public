@@ -1,0 +1,2 @@
+#!/bin/sh
+exec gnudate --date "tomorrow" --iso-8601
